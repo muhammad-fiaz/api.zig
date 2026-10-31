@@ -22,14 +22,11 @@ yarn-debug.log*
 yarn-error.log*
 
 # Environment variables
-.env
-.env.local
 .env.development.local
 .env.test.local
 .env.production.local
 
 # IDE / Editor files
-.vscode/
 .idea/
 *.swp
 *.swo
@@ -48,3 +45,4 @@ Thumbs.db
 *.tmp
 *.temp
 .zig-cache/
+config.bat
