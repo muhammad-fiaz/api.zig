@@ -12,13 +12,12 @@
 <a href="https://github.com/muhammad-fiaz/api.zig/actions/workflows/ci.yml"><img src="https://github.com/muhammad-fiaz/api.zig/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <img src="https://img.shields.io/badge/platforms-linux%20%7C%20windows%20%7C%20macos-blue" alt="Supported Platforms">
 <a href="https://github.com/muhammad-fiaz/api.zig/releases/latest"><img src="https://img.shields.io/github/v/release/muhammad-fiaz/api.zig?label=Latest%20Release&style=flat-square" alt="Latest Release"></a>
-<a href="https://pay.muhammadfiaz.com"><img src="https://img.shields.io/badge/Sponsor-pay.muhammadfiaz.com-ff69b4?style=flat&logo=heart" alt="Sponsor"></a>
-<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/Sponsor-💖-pink?style=social&logo=github" alt="GitHub Sponsors"></a>
 <a href="https://hits.sh/github.com/muhammad-fiaz/api.zig/"><img src="https://hits.sh/github.com/muhammad-fiaz/api.zig.svg?label=Visitors&extraCount=0&color=green" alt="Repo Visitors"></a>
+<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
 
 <p><em>High-performance, multi-threaded HTTP API framework for Zig - build blazing-fast APIs with compile-time safety.</em></p>
 
-<b>📚 <a href="https://muhammad-fiaz.github.io/api.zig/">Documentation</a> |
+<b> <a href="https://muhammad-fiaz.github.io/api.zig/">Documentation</a> |
 <a href="https://muhammad-fiaz.github.io/api.zig/api/">API Reference</a> |
 <a href="https://muhammad-fiaz.github.io/api.zig/guide/quick-start">Quick Start</a> |
 <a href="https://github.com/muhammad-fiaz/api.zig/blob/main/CONTRIBUTING.md">Contributing</a></b>
@@ -31,44 +30,40 @@
 > This project has been discontinued and replaced by [httpx.zig](https://github.com/muhammad-fiaz/httpx.zig).
 > Please use **httpx.zig** for new projects.
 
-## ✨ Features
+## Features
 
-- 🚀 **High Performance** - Zero runtime reflection, compile-time route validation
-- ⚡ **Multi-Threaded** - Configurable thread pools for concurrent request handling
-- 📝 **Automatic OpenAPI** - Auto-generated OpenAPI 3.1 specification
-- 🎨 **Swagger UI & ReDoc** - Built-in interactive API documentation (Swagger UI 5.31.0, ReDoc 2.5.2)
-- 🔒 **Type Safety** - Full compile-time type checking for routes and handlers
-- 🔄 **Concurrency** - Thread-safe request handling with atomic counters
-- 🎯 **GraphQL Support** - Built-in GraphQL Playground with GraphiQL 3.8.3
-- 📦 **Zero Dependencies** - Pure Zig implementation
-- 🌐 **Cross-Platform** - Linux, Windows, macOS
+- **High Performance** - Zero runtime reflection, compile-time route validation
+- **Multi-Threaded** - Configurable thread pools for concurrent request handling
+- **Automatic OpenAPI** - Auto-generated OpenAPI 3.1 specification
+- **Swagger UI & ReDoc** - Built-in interactive API documentation (Swagger UI 5.31.0, ReDoc 2.5.2)
+- **Type Safety** - Full compile-time type checking for routes and handlers
+- **Concurrency** - Thread-safe request handling with atomic counters
+- **GraphQL Support** - Built-in GraphQL Playground with GraphiQL 3.8.3
+- **Zero Dependencies** - Pure Zig implementation
+- **Cross-Platform** - Linux, Windows, macOS
 
 ## UI Preview
 
 <table>
-  <tr>
-    <td>
-      <img src="https://github.com/user-attachments/assets/2a9141a4-7df1-45fa-846c-daafd2827585" />
-    </td>
-    <td>
-      <img src="https://github.com/user-attachments/assets/5fc85cce-e346-4fe6-b495-c1931550955e" />
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <img src="https://github.com/user-attachments/assets/d698a2ab-ea85-4fc0-82a6-0ac82a6bb310" />
-    </td>
-    <td>
-      <img src="https://github.com/user-attachments/assets/47ae9990-0026-4339-877f-0378f8922a2a" />
-    </td>
-  </tr>
+ <tr>
+ <td>
+ <img src="https://github.com/user-attachments/assets/2a9141a4-7df1-45fa-846c-daafd2827585" />
+ </td>
+ <td>
+ <img src="https://github.com/user-attachments/assets/5fc85cce-e346-4fe6-b495-c1931550955e" />
+ </td>
+ </tr>
+ <tr>
+ <td>
+ <img src="https://github.com/user-attachments/assets/d698a2ab-ea85-4fc0-82a6-0ac82a6bb310" />
+ </td>
+ <td>
+ <img src="https://github.com/user-attachments/assets/47ae9990-0026-4339-877f-0378f8922a2a" />
+ </td>
+ </tr>
 </table>
 
-
-
-
-
-## 📦 Installation
+## Installation
 
 Add `api.zig` to your `build.zig.zon`:
 
@@ -80,44 +75,44 @@ Then in your `build.zig`:
 
 ```zig
 const api = b.dependency("api", .{
-    .target = target,
-    .optimize = optimize,
+ .target = target,
+ .optimize = optimize,
 });
 exe.root_module.addImport("api", api.module("api"));
 ```
 
-## 🚀 Quick Start
+## Quick Start
 
 ```zig
 const std = @import("std");
 const api = @import("api");
 
 fn hello() api.Response {
-    return api.Response.jsonRaw("{\"message\":\"Hello, World!\"}");
+ return api.Response.jsonRaw("{\"message\":\"Hello, World!\"}");
 }
 
 fn getUser(ctx: *api.Context) api.Response {
-    const id = ctx.param("id") orelse "0";
-    _ = id;
-    return api.Response.jsonRaw("{\"id\":1,\"name\":\"John Doe\"}");
+ const id = ctx.param("id") orelse "0";
+ _ = id;
+ return api.Response.jsonRaw("{\"id\":1,\"name\":\"John Doe\"}");
 }
 
 pub fn main() !void {
-    var gpa = std.heap.GeneralPurposeAllocator(.{}){};
-    defer _ = gpa.deinit();
-    const allocator = gpa.allocator();
+ var gpa = std.heap.GeneralPurposeAllocator(.{}){};
+ defer _ = gpa.deinit();
+ const allocator = gpa.allocator();
 
-    var app = api.App.init(allocator, .{
-        .title = "My API",
-        .version = "1.0.0",
-    });
-    defer app.deinit();
+ var app = api.App.init(allocator, .{
+ .title = "My API",
+ .version = "1.0.0",
+ });
+ defer app.deinit();
 
-    try app.get("/", hello);
-    try app.get("/users/{id}", getUser);
+ try app.get("/", hello);
+ try app.get("/users/{id}", getUser);
 
-    // Run with 4 worker threads
-    try app.run(.{ .port = 8000, .num_threads = 4 });
+ // Run with 4 worker threads
+ try app.run(.{ .port = 8000, .num_threads = 4 });
 }
 ```
 
@@ -129,11 +124,11 @@ zig build run
 
 Then visit:
 
-- **http://localhost:8000/** — Your API
-- **http://localhost:8000/docs** — Swagger UI
-- **http://localhost:8000/redoc** — ReDoc
+- **http://localhost:8000/** - Your API
+- **http://localhost:8000/docs** - Swagger UI
+- **http://localhost:8000/redoc** - ReDoc
 
-## ⚡ Multi-Threading
+## Multi-Threading
 
 api.zig supports configurable thread pools for maximum performance:
 
@@ -148,7 +143,7 @@ try app.run(.{ .port = 8000, .num_threads = 4 });
 try app.run(.{ .port = 8000, .num_threads = null });
 ```
 
-## 📚 API Reference
+## API Reference
 
 ### HTTP Methods
 
@@ -164,8 +159,8 @@ try app.patch("/resource/{id}", handler);
 
 ```zig
 fn getUser(ctx: *api.Context) api.Response {
-    const user_id = ctx.param("id") orelse "0";
-    // Use user_id...
+ const user_id = ctx.param("id") orelse "0";
+ // Use user_id...
 }
 
 try app.get("/users/{id}", getUser);
@@ -194,12 +189,12 @@ api.Response.redirect("/new-location");
 
 ```zig
 api.Response.text("Created")
-    .setStatus(.created)
-    .setHeader("X-Custom", "value")
-    .withCors("*");
+ .setStatus(.created)
+ .setHeader("X-Custom", "value")
+ .withCors("*");
 ```
 
-## 🧪 Testing
+## Testing
 
 Run the test suite:
 
@@ -207,19 +202,14 @@ Run the test suite:
 zig build test
 ```
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Please read our [Contributing Guide](CONTRIBUTING.md) for details.
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 💖 Support
+## Support
 
-If you find this project helpful, please consider:
-
-- ⭐ Starring the repository
-- 🐛 Reporting bugs
-- 💡 Suggesting new features
-- 🔀 Submitting pull requests
+If this project helps you, support its development through [GitHub Sponsors](https://github.com/sponsors/muhammad-fiaz).
